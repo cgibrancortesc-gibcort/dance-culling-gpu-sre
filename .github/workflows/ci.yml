@@ -1,0 +1,45 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  privacy-guard:
+    name: privacy guard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0  # full history: scan every commit, not just the final tree
+      - name: Scan tracked files
+        run: python3 tools/check_no_media.py --all-tracked
+      - name: Scan every commit in the pull request
+        if: github.event_name == 'pull_request'
+        run: >-
+          python3 tools/check_no_media.py
+          --git-range "${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}"
+
+  quality:
+    name: lint, typecheck, test (CPU)
+    needs: privacy-guard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+        with:
+          enable-cache: true
+      - name: Install (CPU-only PyTorch)
+        run: uv sync --locked --extra cpu
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run mypy
+      - run: uv run pytest
