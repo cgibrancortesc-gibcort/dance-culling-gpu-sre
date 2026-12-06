@@ -1,0 +1,61 @@
+# --- Privacy: no photos or personal data ever enter the repo (see docs/adr/0001) ---
+# Patterns use character classes because camera files are often UPPERCASE
+# (e.g. IMG_1234.CR3) and git ignore matching is case-sensitive on Linux.
+
+# Project-owned data and outputs (previews, reports, catalog snapshots)
+data/
+outputs/
+
+# Raster images
+*.[jJ][pP][gG]
+*.[jJ][pP][eE][gG]
+*.[pP][nN][gG]
+*.[gG][iI][fF]
+*.[bB][mM][pP]
+*.[wW][eE][bB][pP]
+*.[tT][iI][fF]
+*.[tT][iI][fF][fF]
+*.[hH][eE][iI][cC]
+*.[hH][eE][iI][fF]
+*.[aA][vV][iI][fF]
+*.[pP][sS][dD]
+
+# Camera RAW formats
+*.[cC][rR]3
+*.[cC][rR]2
+*.[dD][nN][gG]
+*.[nN][eE][fF]
+*.[aA][rR][wW]
+*.[rR][aA][fF]
+*.[oO][rR][fF]
+*.[rR][wW]2
+
+# Video
+*.[mM][pP]4
+*.[mM][oO][vV]
+
+# Sidecars and Lightroom catalogs/previews
+*.[xX][mM][pP]
+*.lrcat
+*.lrcat-*
+*.lrdata/
+
+# Archives (may bundle any of the above)
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+
+# --- Python / tooling ---
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/

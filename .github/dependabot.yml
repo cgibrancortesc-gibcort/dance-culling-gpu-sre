@@ -1,0 +1,12 @@
+# Keeps SHA-pinned GitHub Actions up to date (see .github/workflows/ci.yml).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: ci

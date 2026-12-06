@@ -1,0 +1,13 @@
+# Example configuration. Copy to config/local.yaml (gitignored data stays under data/).
+paths:
+  previews_dir: data/previews
+  outputs_dir: outputs
+
+gpu:
+  # VRAM reserved for the OS/display on an 8 GB laptop GPU.
+  vram_headroom_mb: 1024
+  allow_cpu_fallback: true
+
+segmentation:
+  # Pause between shots (seconds) that suggests a new song. Tune per show.
+  song_gap_seconds: 20
