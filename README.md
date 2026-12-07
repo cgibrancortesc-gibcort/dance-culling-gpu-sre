@@ -2,7 +2,7 @@
 
 GPU-aware culling pipeline for high-volume stage dance photography, built with SRE practices.
 
-A 90-minute dance show produces up to ~5,000 frames; the deliverable is ~12–18 photos per song.
+A full dance show coverage can produce up to ~5,000 frames whereas the deliverable is ~12–18 photos per song/section.
 Manual culling is the slowest part of the workflow. `dancefilter` aims to shrink it by grouping
 bursts, discarding obvious rejects (blinks, broken framing, severe *unintentional* blur), and
 ranking candidates per song — while treating the pipeline itself as a production service:
@@ -18,15 +18,15 @@ bounded VRAM, adaptive batching, retries, metrics, and a concurrency/scaling con
 
 ## Privacy first
 
-Most shows are children's dance academies. **No photo of any kind is ever committed** — not
-samples, not test fixtures, not screenshots. Tests generate synthetic images at runtime.
+**No photo of any kind is ever committed** — not samples, not test fixtures, not screenshots.
+Tests generate synthetic images at runtime.
 This is enforced by `.gitignore`, a pre-commit/pre-push hook, and CI
 ([ADR-0001](docs/adr/0001-no-media-in-repository.md)). Original RAW files and catalogs are
 treated as read-only ([ADR-0002](docs/adr/0002-originals-are-read-only.md)).
 
 ## Quickstart
 
-Requirements: Linux or WSL2, Python 3.11+, [uv](https://docs.astral.sh/uv/). An NVIDIA GPU is
+Requirements: Linux or WSL2, Python 3.11+, [uv](https://docs.astral.sh/uv/). An NVIDIA GPU is desirable but
 optional; the pipeline falls back to CPU.
 
 ```bash
