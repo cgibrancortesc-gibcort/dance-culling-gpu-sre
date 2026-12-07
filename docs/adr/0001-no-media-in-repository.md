@@ -5,7 +5,7 @@
 
 ## Context
 
-The pipeline processes photos of stage dance shows.The repository is public.
+The pipeline processes photos of stage dance shows. The repository is public.
 A single leaked photo — even a "harmless" test fixture or a
 screenshot of results — is an unacceptable privacy incident and cannot be fully undone once
 pushed (forks, caches, and clones may retain it).
@@ -27,7 +27,7 @@ Additionally:
 
 - Tests generate synthetic images at runtime (in `tmp_path`); no fixture images exist.
 - Committed reports, logs, and docs contain aggregate numbers only — no real file names,
-  folder names (which may contain academy or child names), EXIF, or GPS data.
+  folder names (which may contain client or personal names), EXIF, or GPS data.
 - Container images never contain photos; data is mounted at runtime.
 
 ## Consequences
