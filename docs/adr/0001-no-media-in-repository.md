@@ -5,8 +5,8 @@
 
 ## Context
 
-The pipeline processes photos of stage dance shows, most of them from children's academies.
-The repository is public. A single leaked photo — even a "harmless" test fixture or a
+The pipeline processes photos of stage dance shows.The repository is public.
+A single leaked photo — even a "harmless" test fixture or a
 screenshot of results — is an unacceptable privacy incident and cannot be fully undone once
 pushed (forks, caches, and clones may retain it).
 
