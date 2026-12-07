@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Privacy guard: refuse any photo, RAW, video, catalog, or archive in the repository.
 
-The project processes photos of minors, so no image-like content may ever reach
+The project processes client photos, so no image-like content may ever reach
 Git/GitHub (see docs/adr/0001-no-media-in-repository.md). Files are rejected by
 extension *and* by magic bytes, so renaming ``photo.jpg`` to ``photo.txt`` does
 not bypass the check.
